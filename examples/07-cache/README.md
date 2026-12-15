@@ -14,6 +14,7 @@ write:  write the DB → delete the cached copy (invalidate)
 | ------------------------------ | -------------------------------------------------------------------------------- |
 | `user-repository.ts`           | The repository pattern: the app talks to this interface, not to SQL              |
 | `in-memory-user-repository.ts` | A stand-in for the database, with a 200ms delay                                  |
+| `import-grades.ts`             | The simplest cache: `coursesCache`, a Map that lives for one import              |
 | `ttl-cache.ts`                 | A `Map` with expiry times. That's all a cache is.                                |
 | `cached-user-repository.ts`    | Wraps any `UserRepository` (the repository pattern). Nothing else had to change. |
 | `demo.ts`                      | 200ms → 0ms → 0ms → update → 200ms                                               |

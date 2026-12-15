@@ -1,33 +1,39 @@
-# 02 · Open-closed → Protected variations
+# 02 · Open-closed
 
-## Open-closed (the code level)
+> Open for extension, closed for modification:
+> add new behavior by **adding** code, not by **editing** code that already works.
 
-> Open for extension, closed for modification.
+It applies at two levels.
+
+## 1. In the code: data instead of `if`s
 
 `before/plans.ts` — every function has an `if` per plan. A new plan means editing every function.
 `after/plans.ts` — the plans are **data** (a config map). A new plan is one new entry; no function changes.
 
+## 2. In the system: a new part gets its own module
+
+`modules/` has three modules. Each one exposes a public door (`index.ts`) and keeps the rest private.
+
+| Module           | What it owns                                            |
+| ---------------- | ------------------------------------------------------- |
+| `courses/`       | Enrollments                                             |
+| `notifications/` | How we reach a student (email today, WhatsApp tomorrow) |
+| `grades/`        | Grades — **the newest module**                          |
+
+`grades/` was added without changing a single line in `courses/` or `notifications/`.
+It only calls their public doors (`isEnrolled`, `notify`).
+
+Look inside `notifications/internal/email-sender.ts`: it's messy code. That's acceptable, because
+nothing outside the module can reach it. With AI writing much of the code _inside_ modules, the
+boundaries _between_ modules are where your design effort pays off. (In a real monorepo you enforce
+the door with the `"exports"` field of the module's `package.json`, or a lint rule.)
+
 Run: `pnpm test examples/02`
-
-## Protected variations (the system level)
-
-You can't make every line open-closed, and you shouldn't try. Instead:
-
-1. **Predict what will change.** (How we notify students. Which payment provider. Which LLM.)
-2. **Put that thing in its own module** with a small, stable public API (`notifications/index.ts`).
-3. **Everything else talks only to that API.**
-
-Look at `predicted-variations/notifications/internal/email-sender.ts`. It's bad code — and that's OK,
-because the mess is **encapsulated**. With AI writing a lot of the code inside modules, the lines
-_between_ modules are where your design effort goes.
-
-How teams enforce the line in real projects: a package's `"exports"` field in `package.json`,
-or a lint rule (`no-restricted-imports`) that blocks `**/internal/**` from outside the module.
 
 ## Red flags in a PR
 
 - A new `else if (plan === "enterprise")` added to several files
 - A `switch` on a type that already has cases in other files
+- A new feature that lives inside other modules instead of its own folder
+- A feature-specific change to a shared module (`notifyAttendance()` inside `notifications/`)
 - An import that reaches into another module's internals (`../notifications/internal/...`)
-- A caller that knows _how_ something is done ("send an email") instead of _what_ happened ("student enrolled")
-- A change to one feature that touches files in many unrelated modules

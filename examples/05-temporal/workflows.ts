@@ -22,14 +22,9 @@ const { sendWelcomeEmail, sendProfileReminder, markOnboardingDone } =
 
 export const profileCompleted = defineSignal("profileCompleted");
 
-export async function onboardingWorkflow(
-  userId: string,
-  email: string,
-): Promise<void> {
+export async function onboardingWorkflow(userId: string, email: string) {
   let completed = false;
-  setHandler(profileCompleted, () => {
-    completed = true;
-  });
+  setHandler(profileCompleted, () => void (completed = true));
 
   // 1. Retried automatically until it works (or 10 attempts).
   await sendWelcomeEmail(email);

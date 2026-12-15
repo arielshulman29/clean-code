@@ -1,16 +1,12 @@
 // The notifications module's public door: the ONLY file other modules import.
-// It knows how to reach a student. It knows nothing about courses, grades or attendance,
-// so a new feature can use it without changing it.
+// It doesn't know any provider by name. It asks each one: can you reach this person?
+import { providers } from "./providers";
+import type { Message, Recipient } from "./provider";
 
-import { sendEmail } from "./internal/email-sender";
-
-export type Recipient = { email: string; name: string };
-export type Message = { subject: string; body: string };
+export type { Message, Recipient };
 
 export async function notify(to: Recipient, message: Message): Promise<void> {
-  await sendEmail(
-    to.email,
-    message.subject,
-    `Hi ${to.name},\n\n${message.body}`,
-  );
+  const reachable = providers.filter((p) => p.canReach(to));
+  if (reachable.length === 0) throw new Error(`No way to reach ${to.name}`);
+  await Promise.all(reachable.map((p) => p.send(to, message)));
 }

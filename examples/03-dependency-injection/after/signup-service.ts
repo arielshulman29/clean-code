@@ -1,3 +1,4 @@
+import { db } from "../db";
 import type { UserRepository } from "../user-repository";
 
 // ✅ The service RECEIVES its dependency (constructor injection).
@@ -8,6 +9,13 @@ export class SignupService {
   async signUp(email: string, name: string) {
     const existing = await this.users.findByEmail(email);
     if (existing) throw new Error("Email already registered");
-    return this.users.create({ email, name });
+    const user = await this.users.create({ email, name });
+
+    await db.query("INSERT INTO audit_log (action, user_id) VALUES ($1, $2)", [
+      "signup",
+      user.id,
+    ]);
+
+    return user;
   }
 }

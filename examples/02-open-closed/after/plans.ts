@@ -12,8 +12,19 @@ export const PLANS = {
   team: { maxProjects: 500, monthlyPrice: 99, canExportPdf: true },
 } satisfies Record<string, PlanConfig>;
 
-export type Plan = keyof typeof PLANS;
+export type Plan = keyof typeof PLANS | "enterprise";
 
-export const maxProjects = (plan: Plan) => PLANS[plan].maxProjects;
-export const monthlyPrice = (plan: Plan) => PLANS[plan].monthlyPrice;
-export const canExportPdf = (plan: Plan) => PLANS[plan].canExportPdf;
+export const maxProjects = (plan: Plan) => {
+  if (plan === "enterprise") return Infinity;
+  return PLANS[plan].maxProjects;
+};
+
+export const monthlyPrice = (plan: Plan) => {
+  if (plan === "enterprise") return 0; // custom contract, billed separately
+  return PLANS[plan].monthlyPrice;
+};
+
+export const canExportPdf = (plan: Plan) => {
+  if (plan === "enterprise") return true;
+  return PLANS[plan].canExportPdf;
+};

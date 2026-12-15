@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SignupService as CoupledSignupService } from "./before/signup-service";
 import { SignupService } from "./after/signup-service";
+import { InMemoryAuditLog } from "./audit-log";
 import { InMemoryUserRepository } from "./in-memory-user-repository";
 
 describe("before: coupled to the real repository", () => {
@@ -14,7 +15,10 @@ describe("before: coupled to the real repository", () => {
 
 describe("after: repository injected", () => {
   it("signs up a new user", async () => {
-    const service = new SignupService(new InMemoryUserRepository());
+    const service = new SignupService(
+      new InMemoryUserRepository(),
+      new InMemoryAuditLog(),
+    );
     const user = await service.signUp("dana@hit.ac.il", "Dana");
     expect(user).toMatchObject({ email: "dana@hit.ac.il", name: "Dana" });
   });
@@ -23,9 +27,18 @@ describe("after: repository injected", () => {
     const users = new InMemoryUserRepository();
     await users.create({ email: "dana@hit.ac.il", name: "Dana" });
 
-    const service = new SignupService(users);
+    const service = new SignupService(users, new InMemoryAuditLog());
     await expect(
       service.signUp("dana@hit.ac.il", "Other Dana"),
     ).rejects.toThrow("Email already registered");
+  });
+
+  it("records the signup in the audit log", async () => {
+    const audit = new InMemoryAuditLog();
+    const service = new SignupService(new InMemoryUserRepository(), audit);
+
+    const user = await service.signUp("dana@hit.ac.il", "Dana");
+
+    expect(audit.entries).toEqual([{ action: "signup", userId: user.id }]);
   });
 });

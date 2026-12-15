@@ -11,3 +11,8 @@ describe("before and after behave the same", () => {
     });
   }
 });
+
+it("enterprise is just another entry", () => {
+  expect(after.maxProjects("enterprise")).toBe(Infinity);
+  expect(after.canExportPdf("enterprise")).toBe(true);
+});

@@ -10,10 +10,6 @@ export class InviteService {
   async invite(studentEmail: string, courseName: string) {
     if (this.invited.has(studentEmail)) throw new Error("Already invited");
     this.invited.add(studentEmail);
-    await this.email.send(
-      studentEmail,
-      `Join ${courseName}`,
-      "Click to join the course.",
-    );
+    await this.email.send(studentEmail, `Join ${courseName}`, "See you!");
   }
 }

@@ -24,7 +24,7 @@ describe("after: email sender injected", () => {
       {
         to: "dana@hit.ac.il",
         subject: "Join Databases",
-        body: "Click to join the course.",
+        body: "See you!",
       },
     ]);
   });

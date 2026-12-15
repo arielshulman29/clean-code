@@ -1,0 +1,37 @@
+{
+  "name": "clean-code",
+  "private": true,
+  "type": "module",
+  "description": "DevLab — system design lesson: SOLID-ish principles and design patterns: small examples you can read, run and test",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "temporal:worker": "tsx examples/05-temporal/worker.ts",
+    "temporal:start": "tsx examples/05-temporal/start.ts",
+    "worker:demo": "tsx examples/04-worker/demo.ts",
+    "temporal:signal": "tsx examples/05-temporal/signal.ts",
+    "cache:demo": "tsx examples/07-cache/demo.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1190.0",
+    "@aws-sdk/s3-request-presigner": "^3.1190.0",
+    "@temporalio/activity": "^1.28.0",
+    "@temporalio/client": "^1.28.0",
+    "@temporalio/worker": "^1.28.0",
+    "@temporalio/workflow": "^1.28.0",
+    "zod": "^4.6.7"
+  }
+}

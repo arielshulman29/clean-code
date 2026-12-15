@@ -1,5 +1,5 @@
 // The courses module: enrolling students in courses.
-import { notify } from "../notifications";
+import { notify, notifyAttendanceWarning } from "../notifications";
 
 export type Student = { id: string; email: string; name: string };
 
@@ -20,4 +20,19 @@ export async function enroll(
 
 export function isEnrolled(studentId: string, courseName: string): boolean {
   return enrollments.get(courseName)?.has(studentId) ?? false;
+}
+
+// Attendance
+const absences = new Map<string, string[]>(); // studentId → dates
+
+export async function markAbsent(
+  student: Student,
+  courseName: string,
+  date: string,
+) {
+  const dates = [...(absences.get(student.id) ?? []), date];
+  absences.set(student.id, dates);
+  if (dates.length >= 3) {
+    await notifyAttendanceWarning(student, courseName, dates.length);
+  }
 }

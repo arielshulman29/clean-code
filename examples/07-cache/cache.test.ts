@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { InMemoryUserRepository } from "../03-dependency-injection/in-memory-user-repository";
+import { InMemoryUserRepository } from "./in-memory-user-repository";
 import { CachedUserRepository } from "./cached-user-repository";
 
 let db: InMemoryUserRepository;

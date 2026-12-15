@@ -1,4 +1,4 @@
-import { InMemoryUserRepository } from "../03-dependency-injection/in-memory-user-repository";
+import { InMemoryUserRepository } from "./in-memory-user-repository";
 import { CachedUserRepository } from "./cached-user-repository";
 
 // Run: pnpm cache:demo

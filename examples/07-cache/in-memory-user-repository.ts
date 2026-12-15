@@ -3,7 +3,7 @@ import type { User } from "./user";
 import type { UserRepository } from "./user-repository";
 
 // A fake that keeps users in a Map. Same interface, no database.
-// Used by tests (and by the cache example, with an artificial delay).
+// Used by the cache example, with an artificial delay standing in for a slow database.
 export class InMemoryUserRepository implements UserRepository {
   private users = new Map<string, User>();
 

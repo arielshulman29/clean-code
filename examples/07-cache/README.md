@@ -10,11 +10,13 @@ read:   cache hit?  → return it
 write:  write the DB → delete the cached copy (invalidate)
 ```
 
-| File                        | Role                                                                    |
-| --------------------------- | ----------------------------------------------------------------------- |
-| `ttl-cache.ts`              | A `Map` with expiry times. That's all a cache is.                       |
-| `cached-user-repository.ts` | Wraps any `UserRepository` from example 03. Nothing else had to change. |
-| `demo.ts`                   | 200ms → 0ms → 0ms → update → 200ms                                      |
+| File                           | Role                                                                             |
+| ------------------------------ | -------------------------------------------------------------------------------- |
+| `user-repository.ts`           | The repository pattern: the app talks to this interface, not to SQL              |
+| `in-memory-user-repository.ts` | A stand-in for the database, with a 200ms delay                                  |
+| `ttl-cache.ts`                 | A `Map` with expiry times. That's all a cache is.                                |
+| `cached-user-repository.ts`    | Wraps any `UserRepository` (the repository pattern). Nothing else had to change. |
+| `demo.ts`                      | 200ms → 0ms → 0ms → update → 200ms                                               |
 
 Run: `pnpm cache:demo` · Tests: `pnpm test examples/07`
 

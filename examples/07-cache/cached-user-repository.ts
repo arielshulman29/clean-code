@@ -1,5 +1,5 @@
-import type { User } from "../03-dependency-injection/user";
-import type { UserRepository } from "../03-dependency-injection/user-repository";
+import type { User } from "./user";
+import type { UserRepository } from "./user-repository";
 import { TtlCache } from "./ttl-cache";
 
 // Cache-aside, as a wrapper around ANY UserRepository.

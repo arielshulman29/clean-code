@@ -14,7 +14,7 @@ pnpm test          # all examples, no database or Docker needed
 | --- | ------------------------------------ | -------------------------------------------------------------------------------------- |
 | 01  | `examples/01-single-source-of-truth` | Define every fact once; everything else imports it                                     |
 | 02  | `examples/02-open-closed`            | Add by adding, not by editing: config maps in code, a module per feature in the system |
-| 03  | `examples/03-dependency-injection`   | Don't create what you depend on — receive it                                           |
+| 03  | `examples/03-dependency-injection`   | Don't create what you depend on — receive it (an email provider)                       |
 
 ## Patterns
 

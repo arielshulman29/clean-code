@@ -7,7 +7,8 @@ export type Handler = (payload: any) => Promise<void>;
 
 export const handlers: Record<string, Handler> = {
   "resize-avatar": async ({ userId, imageKey }) => {
-    await sleep(300); // pretend: download, resize to 3 sizes, upload
+    // pretend: download a 20 MB photo, decode it (~300 MB in memory), resize to 3 sizes, upload
+    await sleep(300);
     console.log(`  resized ${imageKey} for user ${userId}`);
   },
 

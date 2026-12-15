@@ -2,13 +2,14 @@ import type { Handler } from "./handlers";
 import type { Job, JobQueue } from "./job-queue";
 
 type WorkerOptions = {
-  concurrency: number; // how many jobs run at the same time
+  concurrency: number; // how many jobs run at once — this is the memory budget: N × one job
   maxAttempts: number; // after this many failures, give up
   pollMs: number; // how often to check an empty queue
 };
 
 // The worker: a loop that takes a job, runs its handler, and deals with failure.
-// In production this runs as its own process (its own container), separate from the API.
+// In production it runs as its own process (its own container, with its own memory and CPU),
+// so heavy jobs can never take the API down.
 export function startWorker(
   queue: JobQueue,
   handlers: Record<string, Handler>,

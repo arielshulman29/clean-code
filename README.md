@@ -10,20 +10,20 @@ pnpm test          # all examples, no database or Docker needed
 
 ## Principles
 
-| #   | Folder                               | The idea in one line                                                                           |
-| --- | ------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| 01  | `examples/01-single-source-of-truth` | Define every fact once; everything else imports it                                             |
+| #   | Folder                               | The idea in one line                                                                   |
+| --- | ------------------------------------ | -------------------------------------------------------------------------------------- |
+| 01  | `examples/01-single-source-of-truth` | Define every fact once; everything else imports it                                     |
 | 02  | `examples/02-open-closed`            | Add by adding, not by editing: config maps in code, a module per feature in the system |
-| 03  | `examples/03-dependency-injection`   | Don't create what you depend on — receive it                                                   |
+| 03  | `examples/03-dependency-injection`   | Don't create what you depend on — receive it                                           |
 
 ## Patterns
 
-| #   | Folder                       | The idea in one line                                             | Try it                  |
-| --- | ---------------------------- | ---------------------------------------------------------------- | ----------------------- |
-| 04  | `examples/04-worker`         | Answer now, do the slow work in the background                   | `pnpm worker:demo`      |
-| 05  | `examples/05-temporal`       | A multi-step process that survives crashes and can wait for days | see its README          |
-| 06  | `examples/06-object-storage` | Files go to a bucket via presigned URLs; the DB keeps the key    | `pnpm test examples/06` |
-| 07  | `examples/07-cache`          | Keep a copy of slow reads close by — and know when it's stale    | `pnpm cache:demo`       |
+| #   | Folder                       | The idea in one line                                              | Try it                  |
+| --- | ---------------------------- | ----------------------------------------------------------------- | ----------------------- |
+| 04  | `examples/04-worker`         | Heavy work runs in its own process, so it can't take the API down | `pnpm worker:demo`      |
+| 05  | `examples/05-temporal`       | A multi-step process that survives crashes and can wait for days  | see its README          |
+| 06  | `examples/06-object-storage` | Files go to a bucket via presigned URLs; the DB keeps the key     | `pnpm test examples/06` |
+| 07  | `examples/07-cache`          | Keep a copy of slow reads close by — and know when it's stale     | `pnpm cache:demo`       |
 
 ## Red-flag PRs
 

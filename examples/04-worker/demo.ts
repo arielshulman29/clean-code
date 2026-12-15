@@ -6,7 +6,7 @@ import { startWorker } from "./worker";
 // Run: pnpm worker:demo
 const queue = new InMemoryJobQueue();
 
-// 10 users upload avatars. Every request returns instantly.
+// 10 users upload avatars. Every request returns instantly; none of them resizes anything.
 for (let i = 1; i <= 10; i++) {
   const res = uploadAvatarHandler(queue, `user-${i}`, `avatars/user-${i}.png`);
   console.log(`POST /avatar user-${i} → ${res.status} (job ${res.body.jobId})`);
@@ -14,7 +14,7 @@ for (let i = 1; i <= 10; i++) {
 queue.enqueue("send-welcome-email", { email: "dana@hit.ac.il" });
 
 console.log(
-  `\n${queue.size()} jobs waiting. Worker starting (3 at a time)...\n`,
+  `\n${queue.size()} jobs waiting. Worker starting: 3 at a time, so at most 3 photos in memory...\n`,
 );
 const worker = startWorker(queue, handlers, {
   concurrency: 3,

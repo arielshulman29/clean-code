@@ -15,7 +15,6 @@ send welcome email ──► sleep 3 days ──► profile done? no → send re
 | `activities.ts` | The steps that touch the outside world. Retried by Temporal.       |
 | `worker.ts`     | Your process that runs workflows + activities                      |
 | `start.ts`      | What the API does on signup: start a workflow                      |
-| `signal.ts`     | What the API does when the profile is saved: send a signal         |
 
 ## Try it (optional)
 

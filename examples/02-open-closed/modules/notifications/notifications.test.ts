@@ -31,3 +31,12 @@ it("fails loudly when nobody can reach the student", async () => {
     "No way to reach Ghost",
   );
 });
+
+it("sends WhatsApp instead of SMS when the student has WhatsApp", async () => {
+  await notify(
+    { name: "Noa", phone: "+972521111111", whatsapp: "+972521111111" },
+    message,
+  );
+
+  expect(outbox.map((m) => m.channel)).toEqual(["whatsapp"]);
+});

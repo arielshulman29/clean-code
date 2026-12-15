@@ -2,7 +2,7 @@
   "name": "clean-code",
   "private": true,
   "type": "module",
-  "description": "DevLab — system design lesson: SOLID-ish principles and design patterns: small examples you can read, run and test",
+  "description": "DevLab \u2014 system design lesson: SOLID-ish principles and design patterns: small examples you can read, run and test",
   "packageManager": "pnpm@10.28.0",
   "engines": {
     "node": ">=22"
@@ -15,7 +15,6 @@
     "temporal:worker": "tsx examples/05-temporal/worker.ts",
     "temporal:start": "tsx examples/05-temporal/start.ts",
     "worker:demo": "tsx examples/04-worker/demo.ts",
-    "temporal:signal": "tsx examples/05-temporal/signal.ts",
     "cache:demo": "tsx examples/07-cache/demo.ts"
   },
   "devDependencies": {

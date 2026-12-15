@@ -1,18 +1,13 @@
-import {
-  condition,
-  defineSignal,
-  proxyActivities,
-  setHandler,
-} from "@temporalio/workflow";
+import { proxyActivities, sleep } from "@temporalio/workflow";
 import type * as activities from "./activities";
 
 // A workflow = the whole process, written as plain code, top to bottom.
-// Temporal records every step. If the worker crashes on line 3,
-// a new worker continues from line 3 — not from the beginning.
+// Temporal records every step. If the worker crashes during the 3-day sleep,
+// a new worker continues from the sleep — not from the beginning.
 
-const { sendWelcomeEmail, sendProfileReminder, markOnboardingDone } =
+const { sendWelcomeEmail, hasCompletedProfile, sendProfileReminder } =
   proxyActivities<typeof activities>({
-    startToCloseTimeout: "10 seconds",
+    startToCloseTimeout: "1 minute",
     retry: {
       initialInterval: "1 second",
       backoffCoefficient: 2,
@@ -20,25 +15,10 @@ const { sendWelcomeEmail, sendProfileReminder, markOnboardingDone } =
     },
   });
 
-export const profileCompleted = defineSignal("profileCompleted");
-
-export async function onboardingWorkflow(userId: string, email: string) {
-  let completed = false;
-  setHandler(profileCompleted, () => void (completed = true));
-
-  // 1. Retried automatically until it works (or 10 attempts).
-  await sendWelcomeEmail(email);
-
-  // 2. Wait up to 3 days for the student to finish their profile.
-  //    Nothing runs while waiting — no process holds a timer for 3 days.
-  //    (Change to "30 seconds" to try it live.)
-  const finishedInTime = await condition(() => completed, "3 days");
-
-  // 3. Nudge them if they didn't, then wait for real.
-  if (!finishedInTime) {
+export async function onboardingWorkflow(email: string) {
+  await sendWelcomeEmail(email); // retried for you (1s, 2s, 4s… up to 10 attempts)
+  await sleep("3 days"); // no process waits 3 days: Temporal keeps a timer (try "30 seconds")
+  if (!(await hasCompletedProfile(email))) {
     await sendProfileReminder(email);
-    await condition(() => completed);
   }
-
-  await markOnboardingDone(userId);
 }

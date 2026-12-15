@@ -6,10 +6,11 @@ export async function sendWelcomeEmail(email: string): Promise<void> {
   console.log(`📧 welcome email → ${email}`);
 }
 
-export async function sendProfileReminder(email: string): Promise<void> {
-  console.log(`📧 "finish your profile" reminder → ${email}`);
+export async function hasCompletedProfile(email: string): Promise<boolean> {
+  // pretend: SELECT profile_completed FROM users WHERE email = $1
+  return email.endsWith("@hit.ac.il") && Math.random() < 0.5;
 }
 
-export async function markOnboardingDone(userId: string): Promise<void> {
-  console.log(`✅ onboarding done for ${userId}`);
+export async function sendProfileReminder(email: string): Promise<void> {
+  console.log(`📧 "finish your profile" reminder → ${email}`);
 }

@@ -6,7 +6,7 @@ several steps, retries, waiting for days, reacting to events — and it survives
 The example: student onboarding.
 
 ```
-send welcome email ──► wait up to 3 days for "profile completed" ──► (no?) send reminder ──► done
+send welcome email ──► sleep 3 days ──► profile done? no → send reminder
 ```
 
 | File            | Role                                                               |
@@ -23,11 +23,10 @@ send welcome email ──► wait up to 3 days for "profile completed" ──►
 brew install temporal
 temporal server start-dev          # server + UI on http://localhost:8233
 pnpm temporal:worker               # terminal 2
-pnpm temporal:start                # terminal 3 — prints the workflow id
-pnpm temporal:signal <workflowId>  # finish the profile
+pnpm temporal:start                # terminal 3
 ```
 
-Things to try: kill the worker while it waits and start it again — the workflow continues where it was.
+Things to try: change the sleep to "30 seconds", kill the worker while it sleeps and start it again — the workflow continues where it was.
 Watch the welcome email retry in the UI's event history.
 
 ## Queue or workflow?
